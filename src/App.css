@@ -1,0 +1,119 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Fundo geral */
+body { 
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f2f2f2;
+  color: #222;
+}
+
+/* Wrapper da aplicação */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cabeçalho */
+.app__header {
+  background-color: #0d47a1;
+  color: #fff;
+  padding: 1rem 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.app__logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.app__nav {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.app__nav a {
+  color: #bbdefb;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.app__nav a:hover,
+.app__nav a:focus {
+  text-decoration: underline;
+}
+
+/* Conteúdo principal */
+.app__main {
+  padding: 2rem 1rem 3rem;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Grid de produtos */
+.lista-produtos {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+/* Rodapé */
+.app__footer {
+  margin-top: auto;
+  background-color: #0d47a1;
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+}
+
+/* Breakpoints responsivos */
+
+/* Mobile: 1 coluna */
+@media (max-width: 599px) {
+  .lista-produtos {
+    grid-template-columns: 1fr;
+  }
+
+  .app__header {
+    padding: 1rem;
+  }
+}
+
+/* Tablet: 2 colunas */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .lista-produtos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app__main {
+    padding: 2.5rem 2rem 3rem;
+  }
+}
+
+/* Desktop: 3 colunas */
+@media (min-width: 1024px) {
+  .lista-produtos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .app__main {
+    padding: 3rem 2rem 4rem;
+  }
+
+  .app__logo {
+    font-size: 1.6rem;
+  }
+}
